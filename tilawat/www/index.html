@@ -1,186 +1,134 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#121212">
-<title>تلاوات</title>
+<meta name="theme-color" content="#070b14"><title>حراء</title>
 <style>
+:root{--h:40;--g:#f2c879}
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{background:#121212;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-top:env(safe-area-inset-top)}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-#main{padding:18px 16px 170px}
-h1{font-size:1.7rem;margin-bottom:14px}
-h2{font-size:1.15rem;margin:22px 0 12px}
-.msg{color:#aaa;text-align:center;padding:40px 10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:#181818;border-radius:10px;padding:14px;text-align:center}
-.card:active{background:#262626}
-.card b{display:block;margin-top:10px;font-size:.95rem}
-.card span{color:#a7a7a7;font-size:.78rem}
-.av{width:100%;aspect-ratio:1;max-width:120px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:700}
-.av.big{width:150px;max-width:150px}
-.hd{text-align:center;margin-bottom:10px}
-.hd h1{margin:14px 0 4px}
-.sub{color:#a7a7a7;font-size:.85rem}
-.play{width:56px;height:56px;border-radius:50%;background:#1ed760;color:#000;font-size:1.4rem;margin-top:14px}
-.row{display:flex;align-items:center;gap:14px;padding:11px 4px;border-radius:8px}
-.row:active{background:#262626}
-.row .n{width:26px;text-align:center;color:#a7a7a7;font-size:.9rem}
-.row .t{flex:1;min-width:0}
-.row .t b{display:block;font-weight:600}
-.row .t span{color:#a7a7a7;font-size:.8rem}
-.row .h{font-size:1.25rem;color:#a7a7a7;padding:4px 8px}
-.row .h.on{color:#1ed760}
-.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.chip{background:#2a2a2a;border-radius:8px;padding:12px;font-size:.85rem}
-.chip span{display:block;color:#a7a7a7;font-size:.72rem}
-#q{width:100%;padding:13px 16px;border-radius:30px;border:0;background:#2a2a2a;color:#fff;font:inherit;outline:0;margin-bottom:6px}
-#mini{position:fixed;left:8px;right:8px;bottom:calc(60px + env(safe-area-inset-bottom));background:#2a2a2a;border-radius:12px;padding:10px 14px 6px;z-index:20;box-shadow:0 4px 20px #0008}
-#mini[hidden]{display:none}
-#mini .top{display:flex;align-items:center;gap:10px}
-#mini .info{flex:1;min-width:0}
-#mini .info b,#mini .info span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#mini .info span{color:#a7a7a7;font-size:.78rem}
-#mini .ctl button{font-size:1.3rem;padding:4px 8px}
-#pp{background:#fff;color:#000;border-radius:50%;width:40px;height:40px;font-size:1.1rem!important}
-#seek{width:100%;accent-color:#1ed760;height:18px}
-#nav{position:fixed;bottom:0;left:0;right:0;background:#000d;backdrop-filter:blur(10px);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:30;border-top:1px solid #222}
-#nav a{flex:1;text-align:center;padding:9px 0;color:#a7a7a7;font-size:.72rem}
-#nav a i{display:block;font-style:normal;font-size:1.3rem}
-#nav a.on{color:#fff}
-</style>
-</head>
-<body>
-<main id="main"><p class="msg">جاري التحميل...</p></main>
-
-<div id="mini" hidden>
-  <div class="top">
-    <div class="info"><b id="mt"></b><span id="mr"></span></div>
-    <div class="ctl">
-      <button onclick="step(-1)">⏮</button>
-      <button id="pp" onclick="toggle()">▶</button>
-      <button onclick="step(1)">⏭</button>
-    </div>
-  </div>
-  <input type="range" id="seek" min="0" max="100" value="0" step="0.1">
-</div>
-
-<nav id="nav">
-  <a href="#/" data-v="home"><i>🏠</i>الرئيسية</a>
-  <a href="#/search" data-v="search"><i>🔍</i>بحث</a>
-  <a href="#/lib" data-v="lib"><i>♥</i>المفضلة</a>
-</nav>
-
+body{background:#070b14;color:#f4f1ea;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;padding-top:env(safe-area-inset-top);overflow-x:hidden}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#bg{position:fixed;inset:0;z-index:-1;transition:.8s;background:radial-gradient(60% 40% at 85% 0,hsl(var(--h) 70% 30%/.55),transparent),radial-gradient(55% 40% at 5% 100%,hsl(calc(var(--h) + 70) 60% 24%/.5),transparent)}
+#main{padding:14px 16px 190px}
+h1{font-size:1.6rem}h2{font-size:1.1rem;margin:24px 0 12px}
+.sub,.msg{color:#a9acb8;font-size:.85rem}.msg{text-align:center;padding:40px 0}
+.gl{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:20px}
+.fade{animation:up .6s both;animation-delay:var(--d,0s)}@keyframes up{from{opacity:0;transform:translateY(18px)}}
+.ic{width:1em;height:1em}.hero{position:relative;text-align:center;padding:34px 0 22px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;animation:tw 3s infinite alternate;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 72% 18%,#fff,transparent),radial-gradient(1.5px 1.5px at 42% 74%,#fff,transparent),radial-gradient(1px 1px at 86% 62%,#fff,transparent),radial-gradient(1px 1px at 9% 82%,#fff,transparent)}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+.hero .ic{font-size:92px;filter:drop-shadow(0 0 24px #f2c87988);animation:fl 5s ease-in-out infinite}@keyframes fl{50%{transform:translateY(-8px)}}
+.hero h1{font-size:2.6rem;margin-top:6px;background:linear-gradient(90deg,#ffe3a3,#d9962f);-webkit-background-clip:text;color:transparent}
+.hero p{color:#c9ccd8;margin-top:4px}
+.dc{display:flex;align-items:center;gap:14px;padding:16px;margin-top:8px;background:linear-gradient(135deg,hsl(var(--h) 60% 30%/.6),rgba(255,255,255,.05))}
+.dc .ic{font-size:44px}.dc div{flex:1}.dc small{color:var(--g);font-size:.75rem}.dc b{display:block;font-size:1.2rem}
+.go{width:46px;height:46px;border-radius:50%;background:var(--g);color:#1a1205;font-size:1.1rem}
+.car{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 6px}.car::-webkit-scrollbar{display:none}
+.rc{scroll-snap-align:start;flex:0 0 130px;padding:12px;border-radius:16px}.rc b{display:block;font-size:.9rem}.rc span{color:#a9acb8;font-size:.75rem}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px}.grid a{text-align:center;font-size:.8rem;transition:.2s}.grid a:active{transform:scale(.94)}
+.orb{width:100%;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:2rem;font-weight:800;box-shadow:0 8px 22px #0007;margin-bottom:6px}
+.orb.big{width:150px;margin:10px auto 12px;font-size:3.5rem;box-shadow:0 0 50px hsl(var(--h) 80% 50%/.45)}
+.rh{text-align:center}.acts{display:flex;gap:10px;justify-content:center;margin:14px 0 8px}
+.pb{background:var(--g);color:#1a1205;padding:11px 24px;border-radius:30px;font-weight:700}.pb.o{background:rgba(255,255,255,.1);color:#fff}
+.row{display:flex;align-items:center;gap:14px;padding:12px 6px;border-radius:12px}.row:active{background:rgba(255,255,255,.07)}
+.row .n{width:28px;text-align:center;color:#8d90a0;font-size:.85rem}.row .t{flex:1;min-width:0}.row .t b{display:block;font-weight:600}.row .t span{color:#a9acb8;font-size:.78rem}
+.h{font-size:1.25rem;color:#8d90a0;padding:4px 8px}.h.on,.h:has(+x){color:var(--g)}
+#q{width:100%;padding:14px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:#fff;font:inherit;outline:0}
+#mini{display:none;position:fixed;left:10px;right:10px;bottom:calc(64px + env(safe-area-inset-bottom));padding:9px 12px 11px;z-index:20;align-items:center;gap:10px;overflow:hidden}
+#mini.on{display:flex}#mini .ic{font-size:30px}#mini .i{flex:1;min-width:0}#mini .i b,#mini .i span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#mini .i span{color:#a9acb8;font-size:.76rem}
+#mini .go{width:40px;height:40px}#mp{position:absolute;bottom:0;right:0;height:3px;background:var(--g);width:0}
+#nav{position:fixed;bottom:0;left:0;right:0;display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:30;background:rgba(7,11,20,.8);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid rgba(255,255,255,.08)}
+#nav a{flex:1;text-align:center;padding:9px 0;color:#8d90a0;font-size:.72rem}#nav a i{display:block;font-style:normal;font-size:1.25rem}#nav a.on{color:var(--g)}
+#full{position:fixed;inset:0;z-index:50;background:rgba(7,11,20,.94);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.8,.2,1);padding:calc(14px + env(safe-area-inset-top)) 22px calc(20px + env(safe-area-inset-bottom));text-align:center;overflow:auto}
+#full.o{transform:none}#full .x{font-size:1.5rem;color:#a9acb8}
+.art{width:min(70vw,290px);aspect-ratio:1;border-radius:34px;margin:3vh auto 3vh;display:grid;place-items:center;background:linear-gradient(135deg,hsl(var(--h) 60% 40%),hsl(calc(var(--h) + 50) 60% 16%));box-shadow:0 0 70px hsl(var(--h) 80% 50%/.4);transition:.5s}
+.art .ic{font-size:min(38vw,150px);filter:drop-shadow(0 0 16px #0008)}#full.pl .art{animation:pu 3s ease-in-out infinite}@keyframes pu{50%{transform:scale(1.045)}}
+.wv{display:flex;gap:3px;height:36px;align-items:center;justify-content:center}.wv i{width:3px;height:14%;background:var(--g);border-radius:2px;opacity:.8;animation:wb 1s ease-in-out infinite alternate paused}
+#full.pl .wv i{animation-play-state:running}@keyframes wb{to{height:100%}}
+#ft{font-size:1.5rem;margin-top:10px}#fr{color:#a9acb8}
+#seek{width:100%;margin-top:14px;accent-color:var(--g)}.tm{display:flex;justify-content:space-between;color:#a9acb8;font-size:.78rem}
+.cr{display:flex;align-items:center;justify-content:space-around;margin:16px 0}.cr button{font-size:1.5rem;padding:8px;opacity:.85}.cr .go{width:70px;height:70px;font-size:1.8rem;opacity:1}.cr .a{color:var(--g);opacity:1}
+.ex{display:flex;justify-content:center;gap:10px}.ex button{padding:9px 16px;border-radius:30px;font-size:.85rem;background:rgba(255,255,255,.08)}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3"/><stop offset="1" stop-color="#d9962f"/></linearGradient></defs><symbol id="cave" viewBox="0 0 100 100"><path fill="url(#gg)" fill-rule="evenodd" d="M4 90L30 40L42 54L58 22L96 90ZM38 90V72Q38 56 50 56Q62 56 62 72V90Z"/><circle cx="50" cy="76" r="4" fill="#fff6d8"/></symbol></svg>
+<div id="bg"></div><main id="main"><p class="msg">جاري التحميل...</p></main>
+<div id="mini" class="gl" onclick="openFull()"><svg class="ic"><use href="#cave"/></svg><div class="i"><b id="mt"></b><span id="mr"></span></div><button class="go pp" onclick="event.stopPropagation();toggle()">▶</button><div id="mp"></div></div>
+<nav id="nav"><a href="#/" data-v="home"><i>🏠</i>الرئيسية</a><a href="#/search" data-v="search"><i>🔍</i>بحث</a><a href="#/lib" data-v="lib"><i>♥</i>المفضلة</a></nav>
+<div id="full"><button class="x" onclick="history.back()">⌄</button>
+<div class="art"><svg class="ic"><use href="#cave"/></svg></div><div class="wv" id="wv"></div>
+<h2 id="ft"></h2><div id="fr"></div>
+<input type="range" id="seek" min="0" max="100" value="0" step="0.1"><div class="tm"><span id="ct">0:00</span><span id="du">0:00</span></div>
+<div class="cr"><button id="bs" onclick="shuf=!shuf;sy()">🔀</button><button onclick="step(-1)">⏮</button><button class="go pp" onclick="toggle()">▶</button><button onclick="step(1)">⏭</button><button id="br" onclick="rep=(rep+1)%3;sy()">🔁</button></div>
+<div class="ex"><button id="bv" onclick="vi=(vi+1)%4;A.playbackRate=A.defaultPlaybackRate=rs[vi];sy()">1x</button><button id="bz" onclick="slp()">😴</button><button id="bf" onclick="favCur()">♡</button></div></div>
 <script>
-const $=s=>document.querySelector(s);
-let reciters=[],surahs=[],vlist=[],queue=[],qi=-1;
-let favs=JSON.parse(localStorage.getItem('favs')||'[]');
-let recent=JSON.parse(localStorage.getItem('recent')||'[]');
-const audio=new Audio();
-const clean=t=>(t||'').replace(/القارئ|المنشد/g,'').trim();
-const color=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return 'hsl('+h+',45%,32%)'};
-const key=t=>t.reciter+'|'+t.n;
-const find=(r,n)=>{const x=reciters.find(v=>v.name===r);return x&&x.tracks.find(t=>t.n===n)};
+const $=s=>document.querySelector(s),F=$('#full'),rs=[1,1.25,1.5,.75],A=new Audio();
+let R=[],S=[],V=[],Q=[],qi=-1,shuf=0,rep=0,vi=0,sl=0,slT=0;
+const J=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}};
+let favs=J('f',[]),recent=J('r',[]);
+const cl=t=>(t||'').replace(/القارئ|المنشد/g,'').trim(),H=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return h};
+const orb=(n,x='')=>`<div class="orb ${x}" style="background:linear-gradient(135deg,hsl(${H(n)} 60% 45%),hsl(${H(n)+50} 60% 22%))">${n[0]}</div>`;
+const key=t=>t.reciter+'|'+t.n,find=(r,n)=>R.find(x=>x.name===r)?.tracks.find(t=>t.n===n),sh=h=>document.documentElement.style.setProperty('--h',h);
+$('#wv').innerHTML=Array.from({length:30},()=>`<i style="animation-delay:-${Math.random()}s;animation-duration:${.5+Math.random()*.8}s"></i>`).join('');
 
-async function init(){
-  try{
-    const db=await (await fetch('database.json')).json();
-    const m=new Map();
-    surahs=db.map(s=>({n:s.number,ar:s.name.ar,tr:s.name.transliteration||s.name.en||''}));
-    db.forEach(s=>(s.audio||[]).forEach(a=>{
-      const r=clean(a.reciter&&a.reciter.ar);
-      if(!r||!a.link)return;
-      if(!m.has(r))m.set(r,{name:r,tracks:[]});
-      const x=m.get(r);
-      if(!x.tracks.some(t=>t.n===s.number))x.tracks.push({n:s.number,title:'سورة '+s.name.ar,reciter:r,link:a.link});
-    }));
-    reciters=[...m.values()].map(r=>(r.tracks.sort((a,b)=>a.n-b.n),r)).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
-    route();
-  }catch(e){$('#main').innerHTML='<p class="msg">تعذر تحميل database.json</p>'}
-}
+async function init(){try{
+ const db=await (await fetch('database.json')).json(),m=new Map();
+ S=db.map(s=>({n:s.number,ar:s.name.ar,tr:s.name.transliteration||s.name.en||''}));
+ db.forEach(s=>(s.audio||[]).forEach(a=>{const r=cl(a.reciter&&a.reciter.ar);if(!r||!a.link)return;if(!m.has(r))m.set(r,{name:r,tracks:[]});const x=m.get(r);if(!x.tracks.some(t=>t.n===s.number))x.tracks.push({n:s.number,title:'سورة '+s.name.ar,reciter:r,link:a.link})}));
+ R=[...m.values()].map(r=>(r.tracks.sort((a,b)=>a.n-b.n),r)).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+ const l=J('last',null),t=l&&find(l.reciter,l.n);if(t){Q=R.find(x=>x.name===l.reciter).tracks;qi=Q.indexOf(t);load(t,0,J('lp',0))}
+ route()}catch(e){$('#main').innerHTML='<p class="msg">تعذر تحميل database.json</p>'}}
 
-function route(){
-  const h=location.hash.slice(2).split('/'),v=h[0]||'home',a=decodeURIComponent(h[1]||'');
-  const tab=(v==='r'||v==='s')?'home':v;
-  document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.v===tab));
-  ({home:Home,r:Reciter,s:Surah,search:Search,lib:Lib}[v]||Home)(a);
-  scrollTo(0,0);
-}
-addEventListener('hashchange',route);
+function route(){const h=location.hash.slice(2).split('/'),v=h[0]||'home',a=decodeURIComponent(h[1]||'');
+ document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.v===(v=='r'||v=='s'?'home':v)));
+ ({home:Home,r:Reciter,s:Surah,search:Search,lib:Lib}[v]||Home)(a);scrollTo(0,0)}
+addEventListener('hashchange',route);addEventListener('popstate',()=>F.classList.remove('o'));
 
-function rows(tracks,mode){
-  return tracks.map((t,i)=>`<div class="row" onclick="playV(${i})"><div class="n">${t.n}</div><div class="t"><b>${t.title}</b>${mode==='r'?'<span>'+t.reciter+'</span>':''}</div><button class="h ${favs.includes(key(t))?'on':''}" onclick="event.stopPropagation();fav(${i},this)">${favs.includes(key(t))?'♥':'♡'}</button></div>`).join('');
-}
-function fav(i,b){
-  const k=key(vlist[i]);
-  favs=favs.includes(k)?favs.filter(x=>x!==k):[...favs,k];
-  localStorage.setItem('favs',JSON.stringify(favs));
-  const on=favs.includes(k);b.textContent=on?'♥':'♡';b.classList.toggle('on',on);
-}
+function rows(ts,m){return ts.map((t,i)=>`<div class="row fade" style="--d:${Math.min(i,12)*30}ms" onclick="playV(${i})"><b class="n">${t.n}</b><div class="t"><b>${t.title}</b>${m=='r'?`<span>${t.reciter}</span>`:''}</div><button class="h ${favs.includes(key(t))?'on':''}" onclick="event.stopPropagation();fav(${i},this)">${favs.includes(key(t))?'♥':'♡'}</button></div>`).join('')}
+function tog(t){const k=key(t);favs=favs.includes(k)?favs.filter(x=>x!=k):[...favs,k];localStorage.setItem('f',JSON.stringify(favs));return favs.includes(k)}
+function fav(i,b){const on=tog(V[i]);b.textContent=on?'♥':'♡';b.classList.toggle('on',on);sy()}
+function favCur(){if(Q[qi]){tog(Q[qi]);sy()}}
 
-function Home(){
-  let h='<h1>مرحباً 👋</h1>';
-  const rc=recent.map(x=>find(x.reciter,x.n)).filter(Boolean);
-  vlist=rc;
-  if(rc.length)h+='<h2>استمعت مؤخراً</h2><div class="chips">'+rc.slice(0,6).map((t,i)=>`<div class="chip" onclick="playV(${i})">${t.title}<span>${t.reciter}</span></div>`).join('')+'</div>';
-  h+='<h2>القراء</h2><div class="grid">'+reciters.map(r=>`<a class="card" href="#/r/${encodeURIComponent(r.name)}"><div class="av" style="background:${color(r.name)}">${r.name[0]}</div><b>${r.name}</b><span>${r.tracks.length} سورة</span></a>`).join('')+'</div>';
-  $('#main').innerHTML=h;
-}
-function Reciter(name){
-  const r=reciters.find(x=>x.name===name);if(!r)return Home();
-  vlist=r.tracks;
-  $('#main').innerHTML=`<div class="hd"><div class="av big" style="background:${color(r.name)}">${r.name[0]}</div><h1>${r.name}</h1><p class="sub">${r.tracks.length} سورة</p><button class="play" onclick="playV(0)">▶</button></div>`+rows(r.tracks,'s');
-}
-function Surah(n){
-  n=+n;const s=surahs.find(x=>x.n===n);if(!s)return Home();
-  vlist=reciters.map(r=>r.tracks.find(t=>t.n===n)).filter(Boolean);
-  $('#main').innerHTML=`<h1>سورة ${s.ar}</h1><p class="sub">${vlist.length} قارئ</p>`+rows(vlist,'r');
-}
-function Search(){
-  $('#main').innerHTML='<input id="q" placeholder="ابحث عن قارئ أو سورة..." oninput="doSearch(this.value)"><div id="res"></div>';
-  $('#q').focus();
-}
-function doSearch(v){
-  const q=v.trim().toLowerCase();let h='';
-  if(q){
-    const rs=reciters.filter(r=>r.name.toLowerCase().includes(q));
-    const ss=surahs.filter(s=>s.ar.includes(q)||s.tr.toLowerCase().includes(q)||String(s.n)===q);
-    if(rs.length)h+='<h2>القراء</h2><div class="grid">'+rs.map(r=>`<a class="card" href="#/r/${encodeURIComponent(r.name)}"><div class="av" style="background:${color(r.name)}">${r.name[0]}</div><b>${r.name}</b></a>`).join('')+'</div>';
-    if(ss.length)h+='<h2>السور</h2>'+ss.map(s=>`<a class="row" href="#/s/${s.n}"><div class="n">${s.n}</div><div class="t"><b>سورة ${s.ar}</b><span>${s.tr}</span></div></a>`).join('');
-    if(!h)h='<p class="msg">لا توجد نتائج</p>';
-  }
-  $('#res').innerHTML=h;
-}
-function Lib(){
-  vlist=favs.map(k=>{const [r,n]=k.split('|');return find(r,+n)}).filter(Boolean);
-  $('#main').innerHTML='<h1>المفضلة</h1>'+(vlist.length?rows(vlist,'r'):'<p class="msg">اضغط على ♡ بجانب أي تلاوة لإضافتها هنا</p>');
-}
+function Home(){sh(40);const d=new Date(),hr=d.getHours(),g=hr<5||hr>=20?'ليلة مباركة':hr<12?'صباح النور':hr<17?'يومك مبارك':'مساء الخير';
+ const fri=d.getDay()==5,doy=Math.floor((d-new Date(d.getFullYear(),0,0))/864e5),sn=fri?18:doy%114+1,s=S.find(x=>x.n==sn);
+ V=R.map(r=>r.tracks.find(t=>t.n==sn)).filter(Boolean);
+ const rc=recent.map(x=>find(x.reciter,x.n)).filter(Boolean).slice(0,10);
+ $('#main').innerHTML=`<section class="hero fade"><svg class="ic"><use href="#cave"/></svg><h1>حراء</h1><p>${g} · اقْرَأْ</p></section>`
+ +(s&&V.length?`<div class="gl dc fade" style="--d:.15s" onclick="playV(Math.floor(Math.random()*V.length))"><svg class="ic"><use href="#cave"/></svg><div><small>${fri?'سنة الجمعة':'تلاوة اليوم'}</small><b>سورة ${s.ar}</b></div><button class="go">▶</button></div>`:'')
+ +(rc.length?`<h2>استمعت مؤخراً</h2><div class="car">${rc.map(t=>`<div class="rc gl" onclick="playR('${t.reciter}',${t.n})"><b>${t.title}</b><span>${t.reciter}</span></div>`).join('')}</div>`:'')
+ +`<h2>القراء</h2><div class="grid">${R.map((r,i)=>`<a class="fade" style="--d:${Math.min(i,15)*40}ms" href="#/r/${encodeURIComponent(r.name)}">${orb(r.name)}${r.name}</a>`).join('')}</div>`}
+function Reciter(n){const r=R.find(x=>x.name==n);if(!r)return Home();V=r.tracks;sh(H(n));
+ $('#main').innerHTML=`<div class="rh fade">${orb(n,'big')}<h1>${n}</h1><p class="sub">${r.tracks.length} سورة</p><div class="acts"><button class="pb" onclick="playV(0)">▶ تشغيل</button><button class="pb o" onclick="shuf=1;playV(Math.floor(Math.random()*V.length))">🔀 عشوائي</button></div></div>`+rows(r.tracks,'s')}
+function Surah(n){const s=S.find(x=>x.n==n);if(!s)return Home();sh(40);V=R.map(r=>r.tracks.find(t=>t.n==n)).filter(Boolean);
+ $('#main').innerHTML=`<h1>سورة ${s.ar}</h1><p class="sub">${V.length} قارئ</p><br>`+rows(V,'r')}
+function Search(){sh(40);$('#main').innerHTML='<input id="q" placeholder="ابحث عن قارئ أو سورة..." oninput="ds(this.value)"><div id="res"></div>';$('#q').focus()}
+function ds(v){const q=v.trim().toLowerCase();let h='';if(q){
+ const rs=R.filter(r=>r.name.toLowerCase().includes(q)),ss=S.filter(s=>s.ar.includes(q)||s.tr.toLowerCase().includes(q)||String(s.n)==q);
+ if(rs.length)h+=`<h2>القراء</h2><div class="grid">${rs.map(r=>`<a href="#/r/${encodeURIComponent(r.name)}">${orb(r.name)}${r.name}</a>`).join('')}</div>`;
+ if(ss.length)h+='<h2>السور</h2>'+ss.map(s=>`<a class="row" href="#/s/${s.n}"><b class="n">${s.n}</b><div class="t"><b>سورة ${s.ar}</b><span>${s.tr}</span></div></a>`).join('');
+ if(!h)h='<p class="msg">لا توجد نتائج</p>'}$('#res').innerHTML=h}
+function Lib(){sh(40);V=favs.map(k=>{const[r,n]=k.split('|');return find(r,+n)}).filter(Boolean);
+ $('#main').innerHTML='<h1>المفضلة</h1><br>'+(V.length?rows(V,'r'):'<p class="msg">اضغط ♡ بجانب أي تلاوة لتظهر هنا</p>')}
 
-/* ===== المشغل ===== */
-function playV(i){queue=vlist.slice();qi=i;load()}
-function load(){
-  const t=queue[qi];if(!t)return;
-  audio.src=t.link;audio.play().catch(()=>{});
-  $('#mini').hidden=false;$('#mt').textContent=t.title;$('#mr').textContent=t.reciter;
-  recent=[{reciter:t.reciter,n:t.n},...recent.filter(x=>!(x.reciter===t.reciter&&x.n===t.n))].slice(0,12);
-  localStorage.setItem('recent',JSON.stringify(recent));
-  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.reciter,album:'تلاوات'});
-}
-function toggle(){audio.paused?audio.play().catch(()=>{}):audio.pause()}
-function step(d){const j=qi+d;if(j<0||j>=queue.length)return;qi=j;load()}
-audio.onplay=()=>$('#pp').textContent='⏸';
-audio.onpause=()=>$('#pp').textContent='▶';
-audio.onended=()=>step(1);
-audio.ontimeupdate=()=>{if(audio.duration&&document.activeElement!==$('#seek'))$('#seek').value=audio.currentTime/audio.duration*100};
-$('#seek').oninput=e=>{if(audio.duration)audio.currentTime=e.target.value/100*audio.duration};
-if('mediaSession' in navigator){
-  const ms=navigator.mediaSession;
-  ms.setActionHandler('play',toggle);ms.setActionHandler('pause',toggle);
-  ms.setActionHandler('previoustrack',()=>step(-1));ms.setActionHandler('nexttrack',()=>step(1));
-}
+function playV(i){Q=V.slice();qi=i;load(Q[qi],1);navigator.vibrate&&navigator.vibrate(10)}
+function playR(r,n){Q=R.find(v=>v.name==r).tracks;qi=Q.findIndex(t=>t.n==n);load(Q[qi],1)}
+function load(t,go,st){A.src=t.link;A.defaultPlaybackRate=A.playbackRate=rs[vi];
+ if(st)A.onloadedmetadata=()=>{A.currentTime=st;A.onloadedmetadata=null};if(go)A.play().catch(()=>{});
+ $('#mini').classList.add('on');$('#mt').textContent=$('#ft').textContent=t.title;$('#mr').textContent=$('#fr').textContent=t.reciter;sh(H(t.reciter));
+ recent=[{reciter:t.reciter,n:t.n},...recent.filter(x=>!(x.reciter==t.reciter&&x.n==t.n))].slice(0,12);
+ localStorage.setItem('r',JSON.stringify(recent));localStorage.setItem('last',JSON.stringify({reciter:t.reciter,n:t.n}));
+ if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.reciter,album:'حراء'});sy()}
+function toggle(){A.paused?A.play().catch(()=>{}):A.pause()}
+function step(d){if(!Q.length)return;let j=shuf&&d>0?Math.floor(Math.random()*Q.length):qi+d;if(j<0)j=0;if(j>=Q.length){if(!rep)return;j=0}qi=j;load(Q[qi],1)}
+function openFull(){if(!Q.length)return;F.classList.add('o');history.pushState({f:1},'')}
+function slp(){const o=[0,15,30,60];sl=(sl+1)%4;clearTimeout(slT);if(sl)slT=setTimeout(()=>{A.pause();sl=0;sy()},o[sl]*6e4);sy()}
+function sy(){const p=!A.paused;document.querySelectorAll('.pp').forEach(b=>b.textContent=p?'⏸':'▶');F.classList.toggle('pl',p);
+ $('#bs').classList.toggle('a',!!shuf);$('#br').classList.toggle('a',rep>0);$('#br').textContent=rep==2?'🔂':'🔁';$('#bv').textContent=rs[vi]+'x';
+ $('#bz').textContent=sl?'😴 '+[0,15,30,60][sl]+'د':'😴';const t=Q[qi];$('#bf').textContent=t&&favs.includes(key(t))?'♥':'♡'}
+const fm=s=>isFinite(s)?Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0'):'0:00';
+A.onplay=A.onpause=sy;A.onended=()=>rep==2?(A.currentTime=0,A.play()):step(1);
+A.ontimeupdate=()=>{if(!A.duration)return;const p=A.currentTime/A.duration*100;$('#mp').style.width=p+'%';
+ if(document.activeElement!=$('#seek'))$('#seek').value=p;$('#ct').textContent=fm(A.currentTime);$('#du').textContent=fm(A.duration);localStorage.setItem('lp',Math.floor(A.currentTime))};
+$('#seek').oninput=e=>{if(A.duration)A.currentTime=e.target.value/100*A.duration};
+let ty=0;F.ontouchstart=e=>ty=e.touches[0].clientY;F.ontouchend=e=>{if(e.changedTouches[0].clientY-ty>110&&F.scrollTop<5)history.back()};
+if('mediaSession' in navigator){const m=navigator.mediaSession;m.setActionHandler('play',toggle);m.setActionHandler('pause',toggle);m.setActionHandler('previoustrack',()=>step(-1));m.setActionHandler('nexttrack',()=>step(1))}
 init();
-</script>
-</body>
-</html>
+</script></body></html>
