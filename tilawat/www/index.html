@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#121212">
+<title>تلاوات</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{background:#121212;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;padding-top:env(safe-area-inset-top)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+#main{padding:18px 16px 170px}
+h1{font-size:1.7rem;margin-bottom:14px}
+h2{font-size:1.15rem;margin:22px 0 12px}
+.msg{color:#aaa;text-align:center;padding:40px 10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#181818;border-radius:10px;padding:14px;text-align:center}
+.card:active{background:#262626}
+.card b{display:block;margin-top:10px;font-size:.95rem}
+.card span{color:#a7a7a7;font-size:.78rem}
+.av{width:100%;aspect-ratio:1;max-width:120px;margin:0 auto;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.6rem;font-weight:700}
+.av.big{width:150px;max-width:150px}
+.hd{text-align:center;margin-bottom:10px}
+.hd h1{margin:14px 0 4px}
+.sub{color:#a7a7a7;font-size:.85rem}
+.play{width:56px;height:56px;border-radius:50%;background:#1ed760;color:#000;font-size:1.4rem;margin-top:14px}
+.row{display:flex;align-items:center;gap:14px;padding:11px 4px;border-radius:8px}
+.row:active{background:#262626}
+.row .n{width:26px;text-align:center;color:#a7a7a7;font-size:.9rem}
+.row .t{flex:1;min-width:0}
+.row .t b{display:block;font-weight:600}
+.row .t span{color:#a7a7a7;font-size:.8rem}
+.row .h{font-size:1.25rem;color:#a7a7a7;padding:4px 8px}
+.row .h.on{color:#1ed760}
+.chips{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.chip{background:#2a2a2a;border-radius:8px;padding:12px;font-size:.85rem}
+.chip span{display:block;color:#a7a7a7;font-size:.72rem}
+#q{width:100%;padding:13px 16px;border-radius:30px;border:0;background:#2a2a2a;color:#fff;font:inherit;outline:0;margin-bottom:6px}
+#mini{position:fixed;left:8px;right:8px;bottom:calc(60px + env(safe-area-inset-bottom));background:#2a2a2a;border-radius:12px;padding:10px 14px 6px;z-index:20;box-shadow:0 4px 20px #0008}
+#mini[hidden]{display:none}
+#mini .top{display:flex;align-items:center;gap:10px}
+#mini .info{flex:1;min-width:0}
+#mini .info b,#mini .info span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini .info span{color:#a7a7a7;font-size:.78rem}
+#mini .ctl button{font-size:1.3rem;padding:4px 8px}
+#pp{background:#fff;color:#000;border-radius:50%;width:40px;height:40px;font-size:1.1rem!important}
+#seek{width:100%;accent-color:#1ed760;height:18px}
+#nav{position:fixed;bottom:0;left:0;right:0;background:#000d;backdrop-filter:blur(10px);display:flex;padding-bottom:env(safe-area-inset-bottom);z-index:30;border-top:1px solid #222}
+#nav a{flex:1;text-align:center;padding:9px 0;color:#a7a7a7;font-size:.72rem}
+#nav a i{display:block;font-style:normal;font-size:1.3rem}
+#nav a.on{color:#fff}
+</style>
+</head>
+<body>
+<main id="main"><p class="msg">جاري التحميل...</p></main>
+
+<div id="mini" hidden>
+  <div class="top">
+    <div class="info"><b id="mt"></b><span id="mr"></span></div>
+    <div class="ctl">
+      <button onclick="step(-1)">⏮</button>
+      <button id="pp" onclick="toggle()">▶</button>
+      <button onclick="step(1)">⏭</button>
+    </div>
+  </div>
+  <input type="range" id="seek" min="0" max="100" value="0" step="0.1">
+</div>
+
+<nav id="nav">
+  <a href="#/" data-v="home"><i>🏠</i>الرئيسية</a>
+  <a href="#/search" data-v="search"><i>🔍</i>بحث</a>
+  <a href="#/lib" data-v="lib"><i>♥</i>المفضلة</a>
+</nav>
+
+<script>
+const $=s=>document.querySelector(s);
+let reciters=[],surahs=[],vlist=[],queue=[],qi=-1;
+let favs=JSON.parse(localStorage.getItem('favs')||'[]');
+let recent=JSON.parse(localStorage.getItem('recent')||'[]');
+const audio=new Audio();
+const clean=t=>(t||'').replace(/القارئ|المنشد/g,'').trim();
+const color=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))%360;return 'hsl('+h+',45%,32%)'};
+const key=t=>t.reciter+'|'+t.n;
+const find=(r,n)=>{const x=reciters.find(v=>v.name===r);return x&&x.tracks.find(t=>t.n===n)};
+
+async function init(){
+  try{
+    const db=await (await fetch('database.json')).json();
+    const m=new Map();
+    surahs=db.map(s=>({n:s.number,ar:s.name.ar,tr:s.name.transliteration||s.name.en||''}));
+    db.forEach(s=>(s.audio||[]).forEach(a=>{
+      const r=clean(a.reciter&&a.reciter.ar);
+      if(!r||!a.link)return;
+      if(!m.has(r))m.set(r,{name:r,tracks:[]});
+      const x=m.get(r);
+      if(!x.tracks.some(t=>t.n===s.number))x.tracks.push({n:s.number,title:'سورة '+s.name.ar,reciter:r,link:a.link});
+    }));
+    reciters=[...m.values()].map(r=>(r.tracks.sort((a,b)=>a.n-b.n),r)).sort((a,b)=>a.name.localeCompare(b.name,'ar'));
+    route();
+  }catch(e){$('#main').innerHTML='<p class="msg">تعذر تحميل database.json</p>'}
+}
+
+function route(){
+  const h=location.hash.slice(2).split('/'),v=h[0]||'home',a=decodeURIComponent(h[1]||'');
+  const tab=(v==='r'||v==='s')?'home':v;
+  document.querySelectorAll('#nav a').forEach(x=>x.classList.toggle('on',x.dataset.v===tab));
+  ({home:Home,r:Reciter,s:Surah,search:Search,lib:Lib}[v]||Home)(a);
+  scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+function rows(tracks,mode){
+  return tracks.map((t,i)=>`<div class="row" onclick="playV(${i})"><div class="n">${t.n}</div><div class="t"><b>${t.title}</b>${mode==='r'?'<span>'+t.reciter+'</span>':''}</div><button class="h ${favs.includes(key(t))?'on':''}" onclick="event.stopPropagation();fav(${i},this)">${favs.includes(key(t))?'♥':'♡'}</button></div>`).join('');
+}
+function fav(i,b){
+  const k=key(vlist[i]);
+  favs=favs.includes(k)?favs.filter(x=>x!==k):[...favs,k];
+  localStorage.setItem('favs',JSON.stringify(favs));
+  const on=favs.includes(k);b.textContent=on?'♥':'♡';b.classList.toggle('on',on);
+}
+
+function Home(){
+  let h='<h1>مرحباً 👋</h1>';
+  const rc=recent.map(x=>find(x.reciter,x.n)).filter(Boolean);
+  vlist=rc;
+  if(rc.length)h+='<h2>استمعت مؤخراً</h2><div class="chips">'+rc.slice(0,6).map((t,i)=>`<div class="chip" onclick="playV(${i})">${t.title}<span>${t.reciter}</span></div>`).join('')+'</div>';
+  h+='<h2>القراء</h2><div class="grid">'+reciters.map(r=>`<a class="card" href="#/r/${encodeURIComponent(r.name)}"><div class="av" style="background:${color(r.name)}">${r.name[0]}</div><b>${r.name}</b><span>${r.tracks.length} سورة</span></a>`).join('')+'</div>';
+  $('#main').innerHTML=h;
+}
+function Reciter(name){
+  const r=reciters.find(x=>x.name===name);if(!r)return Home();
+  vlist=r.tracks;
+  $('#main').innerHTML=`<div class="hd"><div class="av big" style="background:${color(r.name)}">${r.name[0]}</div><h1>${r.name}</h1><p class="sub">${r.tracks.length} سورة</p><button class="play" onclick="playV(0)">▶</button></div>`+rows(r.tracks,'s');
+}
+function Surah(n){
+  n=+n;const s=surahs.find(x=>x.n===n);if(!s)return Home();
+  vlist=reciters.map(r=>r.tracks.find(t=>t.n===n)).filter(Boolean);
+  $('#main').innerHTML=`<h1>سورة ${s.ar}</h1><p class="sub">${vlist.length} قارئ</p>`+rows(vlist,'r');
+}
+function Search(){
+  $('#main').innerHTML='<input id="q" placeholder="ابحث عن قارئ أو سورة..." oninput="doSearch(this.value)"><div id="res"></div>';
+  $('#q').focus();
+}
+function doSearch(v){
+  const q=v.trim().toLowerCase();let h='';
+  if(q){
+    const rs=reciters.filter(r=>r.name.toLowerCase().includes(q));
+    const ss=surahs.filter(s=>s.ar.includes(q)||s.tr.toLowerCase().includes(q)||String(s.n)===q);
+    if(rs.length)h+='<h2>القراء</h2><div class="grid">'+rs.map(r=>`<a class="card" href="#/r/${encodeURIComponent(r.name)}"><div class="av" style="background:${color(r.name)}">${r.name[0]}</div><b>${r.name}</b></a>`).join('')+'</div>';
+    if(ss.length)h+='<h2>السور</h2>'+ss.map(s=>`<a class="row" href="#/s/${s.n}"><div class="n">${s.n}</div><div class="t"><b>سورة ${s.ar}</b><span>${s.tr}</span></div></a>`).join('');
+    if(!h)h='<p class="msg">لا توجد نتائج</p>';
+  }
+  $('#res').innerHTML=h;
+}
+function Lib(){
+  vlist=favs.map(k=>{const [r,n]=k.split('|');return find(r,+n)}).filter(Boolean);
+  $('#main').innerHTML='<h1>المفضلة</h1>'+(vlist.length?rows(vlist,'r'):'<p class="msg">اضغط على ♡ بجانب أي تلاوة لإضافتها هنا</p>');
+}
+
+/* ===== المشغل ===== */
+function playV(i){queue=vlist.slice();qi=i;load()}
+function load(){
+  const t=queue[qi];if(!t)return;
+  audio.src=t.link;audio.play().catch(()=>{});
+  $('#mini').hidden=false;$('#mt').textContent=t.title;$('#mr').textContent=t.reciter;
+  recent=[{reciter:t.reciter,n:t.n},...recent.filter(x=>!(x.reciter===t.reciter&&x.n===t.n))].slice(0,12);
+  localStorage.setItem('recent',JSON.stringify(recent));
+  if('mediaSession' in navigator)navigator.mediaSession.metadata=new MediaMetadata({title:t.title,artist:t.reciter,album:'تلاوات'});
+}
+function toggle(){audio.paused?audio.play().catch(()=>{}):audio.pause()}
+function step(d){const j=qi+d;if(j<0||j>=queue.length)return;qi=j;load()}
+audio.onplay=()=>$('#pp').textContent='⏸';
+audio.onpause=()=>$('#pp').textContent='▶';
+audio.onended=()=>step(1);
+audio.ontimeupdate=()=>{if(audio.duration&&document.activeElement!==$('#seek'))$('#seek').value=audio.currentTime/audio.duration*100};
+$('#seek').oninput=e=>{if(audio.duration)audio.currentTime=e.target.value/100*audio.duration};
+if('mediaSession' in navigator){
+  const ms=navigator.mediaSession;
+  ms.setActionHandler('play',toggle);ms.setActionHandler('pause',toggle);
+  ms.setActionHandler('previoustrack',()=>step(-1));ms.setActionHandler('nexttrack',()=>step(1));
+}
+init();
+</script>
+</body>
+</html>

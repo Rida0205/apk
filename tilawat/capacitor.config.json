@@ -1,0 +1,7 @@
+{
+  "appId": "com.hirae.tilawat",
+  "appName": "تلاوات",
+  "webDir": "www",
+  "server": { "androidScheme": "https" },
+  "android": { "allowMixedContent": true }
+}
